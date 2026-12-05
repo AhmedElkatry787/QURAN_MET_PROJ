@@ -1,0 +1,17 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="180" height="150" viewBox="0 0 180 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Logo">
+<path id="Vector" d="M48 112L132 146M132 112L48 146" stroke-width="3" stroke-linecap="round" stroke="#C9A24B"/>
+<path id="Vector_2" d="M90 116C68 104 38 101 8 104V30C38 26 68 30 90 42C112 30 142 26 172 30V104C142 101 112 104 90 116Z" fill="#1E1812" stroke-width="3" stroke-linejoin="round" stroke="#C9A24B"/>
+<path id="Vector_3" d="M90 108C70 97 44 94 18 96V24C44 21 70 25 90 37V108Z" fill="#C9A24B"/>
+<path id="Vector_4" d="M90 108C110 97 136 94 162 96V24C136 21 110 25 90 37V108Z" fill="#C9A24B"/>
+<path id="Vector_5" d="M90 37V108" stroke-width="2.5" stroke="#120E0A"/>
+<path id="Vector_6" d="M30 40C48 38 64 41 78 47" stroke-width="2.2" stroke-linecap="round" stroke="#120E0A" stroke-opacity="0.55"/>
+<path id="Vector_7" d="M30 52C48 50 64 53 78 59" stroke-width="2.2" stroke-linecap="round" stroke="#120E0A" stroke-opacity="0.55"/>
+<path id="Vector_8" d="M30 64C48 62 64 65 78 71" stroke-width="2.2" stroke-linecap="round" stroke="#120E0A" stroke-opacity="0.55"/>
+<path id="Vector_9" d="M30 76C48 74 64 77 78 83" stroke-width="2.2" stroke-linecap="round" stroke="#120E0A" stroke-opacity="0.55"/>
+<path id="Vector_10" d="M150 40C132 38 116 41 102 47" stroke-width="2.2" stroke-linecap="round" stroke="#120E0A" stroke-opacity="0.55"/>
+<path id="Vector_11" d="M150 52C132 50 116 53 102 59" stroke-width="2.2" stroke-linecap="round" stroke="#120E0A" stroke-opacity="0.55"/>
+<path id="Vector_12" d="M150 64C132 62 116 65 102 71" stroke-width="2.2" stroke-linecap="round" stroke="#120E0A" stroke-opacity="0.55"/>
+<path id="Vector_13" d="M150 76C132 74 116 77 102 83" stroke-width="2.2" stroke-linecap="round" stroke="#120E0A" stroke-opacity="0.55"/>
+</g>
+</svg>
