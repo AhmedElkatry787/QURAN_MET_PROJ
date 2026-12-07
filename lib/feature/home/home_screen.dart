@@ -1,36 +1,73 @@
 import 'package:flutter/material.dart';
-import 'package:quran_proj/core/theme/colors/app_colors.dart';
-import 'package:quran_proj/feature/home/home_screen.dart';
-import 'package:quran_proj/feature/home/widgets/app_bottom_nav.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:quran_proj/core/routes/app_routes_name.dart';
+import 'package:quran_proj/core/storage/app_prefs.dart';
+import 'package:quran_proj/core/theme/style/text_style.dart';
+import 'package:quran_proj/core/utils/arabic_numbers.dart';
+import 'package:quran_proj/core/widgets/app_icon.dart';
+import 'package:quran_proj/feature/home/widgets/dhikr_of_day_card.dart';
+import 'package:quran_proj/feature/home/widgets/home_header.dart';
+import 'package:quran_proj/feature/home/widgets/last_read_card.dart';
+import 'package:quran_proj/feature/home/widgets/section_row.dart';
+import 'package:quran_proj/feature/main/main_screen.dart';
+import 'package:quran_proj/feature/quran/data/surah_details_args.dart';
+import 'package:quran_proj/feature/quran/data/surah_info.dart';
+import 'package:quran_proj/feature/settings/settings_sheet.dart';
 
-class HomeScreen extends StatefulWidget {
-  const HomeScreen({super.key});
+class HomeScreen extends StatelessWidget {
+  const HomeScreen({super.key, required this.onOpenTab});
 
-  @override
-  State<HomeScreen> createState() => _HomeScreenState();
-}
-
-class _HomeScreenState extends State<HomeScreen> {
-  int _currentIndex = 0;
-
-  static const _pages = [
-    HomeScreen(),
-    Center(child: Text('القرآن', style: TextStyle(color: AppColors.text))),
-    Center(child: Text('الأذكار', style: TextStyle(color: AppColors.text))),
-    Center(child: Text('السبحة', style: TextStyle(color: AppColors.text))),
-  ];
+  final ValueChanged<int> onOpenTab;
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: SafeArea(
-        bottom: false,
-        child: IndexedStack(index: _currentIndex, children: _pages),
-      ),
-      bottomNavigationBar: AppBottomNav(
-        currentIndex: _currentIndex,
-        onTap: (i) => setState(() => _currentIndex = i),
-      ),
+    return ListView(
+      padding: EdgeInsets.fromLTRB(20.w, 8.h, 20.w, 24.h),
+      children: [
+        HomeHeader(onSettings: () => showSettingsSheet(context)),
+        SizedBox(height: 14.h),
+        ValueListenableBuilder<LastRead?>(
+          valueListenable: AppPrefs.lastRead,
+          builder: (context, lastRead, _) {
+            final surah = surahs[(lastRead?.surah ?? 1) - 1];
+            final ayah = lastRead?.ayah ?? 1;
+            return LastReadCard(
+              surahName: surah.name,
+              ayah: toArabicDigits(ayah),
+              hasLastRead: lastRead != null,
+              onTap: () => Navigator.pushNamed(
+                context,
+                AppRoutesName.surahDetails,
+                arguments: SurahDetailsArgs(surah: surah, ayah: ayah),
+              ),
+            );
+          },
+        ),
+        SizedBox(height: 14.h),
+        Text('الأقسام', style: AppTextStyles.sectionTitle),
+        SizedBox(height: 14.h),
+        SectionRow(
+          icon: AppIcons.book,
+          label: 'القرآن الكريم',
+          onTap: () => onOpenTab(MainScreen.quran),
+        ),
+        SizedBox(height: 14.h),
+        SectionRow(
+          icon: AppIcons.hands,
+          label: 'الأذكار',
+          onTap: () => onOpenTab(MainScreen.adhkar),
+        ),
+        SizedBox(height: 14.h),
+        SectionRow(
+          icon: AppIcons.beads,
+          label: 'السبحة',
+          onTap: () => onOpenTab(MainScreen.tasbeeh),
+        ),
+        SizedBox(height: 14.h),
+        Text('ذكر اليوم', style: AppTextStyles.sectionTitle),
+        SizedBox(height: 14.h),
+        const DhikrOfDayCard(),
+      ],
     );
   }
 }
